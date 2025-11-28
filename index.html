@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Goofy Game</title>
+    <link rel="icon" href="nigadelo.jpg" type="image/jpeg">
+    <style>
+        body {
+            margin: 0;
+            background: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        #startBtn {
+            padding: 20px 40px;
+            font-size: 25px;
+            cursor: pointer;
+            z-index: 5;
+        }
+
+   
+        #scareImg {
+            
+            position: fixed;
+            top: -70;
+            left: -70;
+            width: 130vw;      
+            height: 120vh;     
+            object-fit: fill;  
+            display: none;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+<button id="startBtn">START</button>
+
+<img id="scareImg" src="nigadelo.jpg">
+
+<audio id="scareAudio" src="snigadelnik.mp3" preload="auto"></audio>
+
+<script>
+    const startBtn = document.getElementById("startBtn");
+    const scareImg = document.getElementById("scareImg");
+    const scareAudio = document.getElementById("scareAudio");
+
+startBtn.onclick = () => {
+    startBtn.style.display = "none";
+    scareImg.style.display = "block";
+    scareAudio.play();
+};
+
+</script>
+
+</body>
+</html>
